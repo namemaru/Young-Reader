@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ฝึกอ่านเตรียมสอบ RT ป.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#fef6e4; --bg2:#fff; --ink:#2b2b43; --muted:#6b6b84;
+    --pink:#ff7aa2; --pink-d:#e95c86; --blue:#5aa9e6; --blue-d:#3a86c7;
+    --green:#4cc38a; --green-d:#2e9e6a; --yellow:#ffd166; --purple:#a685e2;
+    --orange:#ff9f68; --card:#ffffff; --line:#eadfce;
+    --ok:#2e9e6a; --bad:#e15b5b;
+    --shadow:0 6px 0 rgba(0,0,0,.08), 0 10px 24px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:'Mali','Sarabun',system-ui,sans-serif;
+    background:linear-gradient(160deg,#fef6e4,#ffe9f0 60%,#e8f3ff);
+    color:var(--ink); min-height:100vh; line-height:1.55;
+    overscroll-behavior:none;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:14px 14px 90px;}
+  .hidden{display:none !important;}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .logo{font-weight:700; font-size:20px; display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--orange));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:var(--shadow);}
+  .spacer{flex:1;}
+  .pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow);}
+  .pill b{color:var(--pink-d);}
+
+  /* cards */
+  .card{background:var(--card); border:2px solid var(--line); border-radius:22px; padding:18px; box-shadow:var(--shadow); margin-bottom:14px;}
+  .card h2{margin:0 0 4px; font-size:20px;}
+  .sub{color:var(--muted); font-size:15px; margin:0 0 10px;}
+
+  /* countdown */
+  .countdown{background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; border:none; text-align:center;}
+  .countdown .big{font-size:52px; font-weight:700; line-height:1; margin:4px 0;}
+  .countdown .lbl{opacity:.95; font-size:16px;}
+  .countdown small{opacity:.9;}
+
+  /* menu grid */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .tile{border:none; color:#fff; border-radius:22px; padding:16px; text-align:left; cursor:pointer; box-shadow:var(--shadow); font-family:inherit; transition:transform .08s;}
+  .tile:active{transform:translateY(3px);}
+  .tile .ic{font-size:34px; display:block; margin-bottom:6px;}
+  .tile .t{font-size:17px; font-weight:700;}
+  .tile .d{font-size:13px; opacity:.95;}
+  .t-word{background:linear-gradient(135deg,var(--pink),var(--pink-d));}
+  .t-pass{background:linear-gradient(135deg,var(--blue),var(--blue-d));}
+  .t-match{background:linear-gradient(135deg,var(--green),var(--green-d));}
+  .t-mc{background:linear-gradient(135deg,var(--orange),#ef7a4a);}
+  .t-wide{grid-column:1 / -1; background:linear-gradient(135deg,var(--purple),#8a68c8);}
+
+  /* buttons */
+  .btn{font-family:inherit; border:none; border-radius:16px; padding:14px 18px; font-size:17px; font-weight:700; cursor:pointer; box-shadow:var(--shadow); transition:transform .08s; display:inline-flex; align-items:center; justify-content:center; gap:8px;}
+  .btn:active{transform:translateY(3px);}
+  .btn-blue{background:var(--blue); color:#fff;}
+  .btn-pink{background:var(--pink); color:#fff;}
+  .btn-green{background:var(--green); color:#fff;}
+  .btn-grey{background:#fff; color:var(--ink); border:2px solid var(--line);}
+  .btn-yellow{background:var(--yellow); color:#6b4e00;}
+  .btn-big{width:100%; padding:18px; font-size:19px; margin-top:6px;}
+  .btn-lg{font-size:20px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap;}
+  .row .btn{flex:1; min-width:120px;}
+
+  /* back */
+  .back{background:#fff;border:2px solid var(--line);border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer;box-shadow:var(--shadow);}
+
+  /* progress bar */
+  .pbar{height:14px;background:#f0e7d8;border-radius:999px;overflow:hidden;margin:8px 0;}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--yellow));width:0;transition:width .3s;}
+
+  /* word display */
+  .stage{text-align:center; padding:10px 6px;}
+  .stage .emoji{font-size:72px; line-height:1;}
+  .word-xl{font-size:68px; font-weight:700; margin:10px 0 4px; color:var(--ink); letter-spacing:1px;}
+  .read-as{font-size:24px; color:var(--pink-d); font-weight:600;}
+  .cat{display:inline-block; background:#fff3d6; color:#9a6b00; border-radius:999px; padding:4px 14px; font-size:15px; font-weight:600; margin-top:8px; border:2px solid #ffe3a3;}
+  .counter{color:var(--muted); font-weight:600; font-size:15px;}
+
+  /* heard box */
+  .heard{margin-top:12px; min-height:30px; font-size:17px;}
+  .heard .tag{color:var(--muted);}
+  .verdict{font-size:26px; font-weight:700; margin-top:6px;}
+  .verdict.ok{color:var(--ok);} .verdict.bad{color:var(--bad);}
+  .mic-on{animation:pulse 1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,92,134,.6);}70%{box-shadow:0 0 0 16px rgba(233,92,134,0);}100%{box-shadow:0 0 0 0 rgba(233,92,134,0);}}
+
+  /* passage */
+  .passage{font-size:22px; line-height:2;}
+  .sen{padding:10px 12px; border-radius:14px; margin:6px 0; cursor:pointer; border:2px solid transparent; background:#fbf6ec;}
+  .sen.active{border-color:var(--blue); background:#eaf4ff;}
+  .sen .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-right:8px;vertical-align:middle;}
+
+  /* match game */
+  .match-word{font-size:30px;font-weight:700;text-align:center;margin:6px 0 14px;}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .choice{background:#fff;border:3px solid var(--line);border-radius:20px;padding:18px 10px;font-size:40px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .08s;}
+  .choice .lab{font-size:16px;color:var(--muted);display:block;margin-top:4px;}
+  .choice:active{transform:translateY(3px);}
+  .choice.right{border-color:var(--green);background:#e9fbf2;}
+  .choice.wrong{border-color:var(--bad);background:#ffeced;}
+
+  /* MC */
+  .qbox{font-size:21px;background:#fbf6ec;border-radius:16px;padding:14px;margin-bottom:6px;}
+  .qask{font-weight:700;font-size:20px;margin:12px 0 10px;}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;font-family:inherit;margin-bottom:10px;cursor:pointer;box-shadow:var(--shadow);transition:transform .08s;}
+  .opt:active{transform:translateY(2px);}
+  .opt .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f0e7d8;color:var(--ink);font-weight:700;margin-right:10px;}
+  .opt.right{border-color:var(--green);background:#e9fbf2;}
+  .opt.right .k{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--bad);background:#ffeced;}
+  .explain{background:#fff8e6;border:2px solid #ffe3a3;border-radius:14px;padding:12px 14px;font-size:16px;margin-top:4px;}
+  .explain b{color:var(--green-d);}
+
+  /* done screen */
+  .done{text-align:center;padding:20px 10px;}
+  .done .star{font-size:64px;}
+  .confetti{font-size:40px;}
+
+  /* guide */
+  .guide h3{margin:14px 0 4px;font-size:17px;color:var(--pink-d);}
+  .guide p,.guide li{font-size:15px;color:#4a4a63;}
+  .guide ul{padding-left:20px;margin:4px 0;}
+  .note{font-size:13px;color:var(--muted);}
+
+  .warnbox{background:#fff4f4;border:2px solid #ffd0d0;border-radius:14px;padding:10px 14px;font-size:14px;color:#a33;margin-top:10px;}
+
+  /* bottom nav */
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50;}
+  .nav button{background:none;border:none;font-family:inherit;color:var(--muted);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border-radius:12px;}
+  .nav button .ni{font-size:22px;}
+  .nav button.active{color:var(--pink-d);}
+  .star-small{color:var(--yellow);}
+  @media(max-width:360px){.word-xl{font-size:54px;}.stage .emoji{font-size:60px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="logo"><span class="dot">📖</span> ฝึกอ่าน RT ป.1</div>
+    <div class="spacer"></div>
+    <div class="pill">⭐ <b id="starCount">0</b> ดาว</div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="card countdown">
+      <div class="lbl">🎯 เหลืออีก</div>
+      <div class="big" id="daysLeft">–</div>
+      <div class="lbl">วัน ก่อนสอบ Reading Test</div>
+      <small id="examDateLbl"></small>
+    </div>
+
+    <button class="tile t-wide" style="width:100%" onclick="startToday()">
+      <span class="ic">🌟</span>
+      <span class="t">แบบฝึกของวันนี้ — วันที่ <span id="todayNo">1</span></span>
+      <span class="d">กดเริ่มเลย! ยายกับหลานฝึกด้วยกันได้ทุกวัน เนื้อหาไม่ซ้ำกัน</span>
+    </button>
+
+    <div class="card">
+      <h2>เลือกฝึกเอง</h2>
+      <p class="sub">อยากฝึกเรื่องไหนเป็นพิเศษ กดเลือกได้เลย</p>
+      <div class="grid">
+        <button class="tile t-word" onclick="openWord()"><span class="ic">🗣️</span><span class="t">อ่านออกเสียงคำ</span><span class="d">ฟังเสียง + หนูอ่านเอง</span></button>
+        <button class="tile t-pass" onclick="openPassage()"><span class="ic">📜</span><span class="t">อ่านข้อความ</span><span class="d">อ่านเป็นเรื่องทีละประโยค</span></button>
+        <button class="tile t-match" onclick="openMatch()"><span class="ic">🧩</span><span class="t">จับคู่คำกับภาพ</span><span class="d">อ่านรู้เรื่อง-คำ</span></button>
+        <button class="tile t-mc" onclick="openMC()"><span class="ic">❓</span><span class="t">อ่านแล้วตอบคำถาม</span><span class="d">อ่านรู้เรื่อง-ประโยค</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📈 ความก้าวหน้า</h2>
+      <p class="sub">ฝึกครบแล้ว <b id="daysDone">0</b> วัน — สู้ ๆ นะ!</p>
+      <div class="pbar"><i id="homeBar"></i></div>
+      <div class="note" id="streakNote"></div>
+    </div>
+  </section>
+
+  <!-- ============ WORD PRACTICE ============ -->
+  <section id="word" class="hidden">
+    <div class="topbar"><button class="back" onclick="goHome()">←</button><div class="logo" style="font-size:18px">🗣️ อ่านออกเสียงคำ</div><div class="spacer"></div><span class="counter"><span id="wIdx">1</span>/<span id="wTot">10</span></span></div>
+    <div class="pbar"><i id="wBar"></i></div>
+    <div class="card">
+      <div class="stage">
+        <div class="emoji" id="wEmoji">🍉</div>
+        <div class="word-xl" id="wWord">คำ</div>
+        <div class="read-as" id="wRead">อ่านว่า …</div>
+        <div><span class="cat" id="wCat"></span></div>
+      </div>
+      <button class="btn btn-blue btn-big btn-lg" onclick="speakWord()">🔊 ฟังเสียงอ่านต้นแบบ</button>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-pink" id="wMicBtn" onclick="recordWord()">🎤 หนูอ่านเอง</button>
+        <button class="btn btn-grey" onclick="toggleRead()">👀 ดู/ซ่อนคำอ่าน</button>
+      </div>
+      <div class="heard" id="wHeard"></div>
+      <div class="verdict" id="wVerdict"></div>
+      <p class="sub" style="margin-top:10px">ยายช่วยฟังว่าหลานอ่านถูกไหม แล้วกดบอกได้เลย</p>
+      <div class="row">
+        <button class="btn btn-green" onclick="markWord(true)">✓ อ่านถูก</button>
+        <button class="btn btn-grey" onclick="markWord(false)">↻ ลองใหม่</button>
+      </div>
+      <button class="btn btn-yellow btn-big" onclick="nextWord()">คำต่อไป →</button>
+    </div>
+  </section>
+
+  <!-- ============ PASSAGE ============ -->
+  <section id="passage" class="hidden">
+    <div class="topbar"><button class="back" onclick="goHome()">←</button><div class="logo" style="font-size:18px">📜 อ่านข้อความ</div></div>
+    <div class="card">
+      <h2 id="pTitle">บทอ่าน</h2>
+      <p class="sub">แตะที่ประโยคเพื่อเลือก แล้วกดฟังเสียง หรือให้หลานอ่านตาม</p>
+      <div class="passage" id="pBody"></div>
+    </div>
+    <div class="card" style="position:sticky;bottom:80px">
+      <button class="btn btn-blue btn-big btn-lg" onclick="speakSentence()">🔊 ฟังประโยคที่เลือก</button>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-green" onclick="speakAll()">▶️ ฟังทั้งเรื่อง</button>
+        <button class="btn btn-pink" id="pMicBtn" onclick="recordSentence()">🎤 หนูอ่านประโยคนี้</button>
+      </div>
+      <div class="heard" id="pHeard"></div>
+      <div class="verdict" id="pVerdict"></div>
+    </div>
+  </section>
+
+  <!-- ============ MATCH ============ -->
+  <section id="match" class="hidden">
+    <div class="topbar"><button class="back" onclick="goHome()">←</button><div class="logo" style="font-size:18px">🧩 จับคู่คำกับภาพ</div><div class="spacer"></div><span class="counter"><span id="mIdx">1</span>/<span id="mTot">5</span></span></div>
+    <div class="pbar"><i id="mBar"></i></div>
+    <div class="card">
+      <p class="sub" id="mPrompt" style="text-align:center">อ่านคำนี้ แล้วเลือกภาพที่ถูกต้อง</p>
+      <div class="match-word" id="mWord">แตงโม</div>
+      <button class="btn btn-blue btn-big" onclick="speakMatch()">🔊 ฟังคำนี้</button>
+      <div class="choices" id="mChoices" style="margin-top:14px"></div>
+      <div class="verdict" id="mVerdict" style="text-align:center"></div>
+      <button class="btn btn-yellow btn-big hidden" id="mNext" onclick="nextMatch()">ข้อต่อไป →</button>
+    </div>
+  </section>
+
+  <!-- ============ MC ============ -->
+  <section id="mc" class="hidden">
+    <div class="topbar"><button class="back" onclick="goHome()">←</button><div class="logo" style="font-size:18px">❓ อ่านแล้วตอบคำถาม</div><div class="spacer"></div><span class="counter"><span id="cIdx">1</span>/<span id="cTot">4</span></span></div>
+    <div class="pbar"><i id="cBar"></i></div>
+    <div class="card">
+      <div class="qbox" id="cStory"></div>
+      <button class="btn btn-blue" onclick="speakStory()">🔊 ฟังข้อความ</button>
+      <div class="qask" id="cQ"></div>
+      <div id="cOpts"></div>
+      <div class="explain hidden" id="cExplain"></div>
+      <button class="btn btn-yellow btn-big hidden" id="cNext" onclick="nextMC()">ข้อต่อไป →</button>
+    </div>
+  </section>
+
+  <!-- ============ DONE ============ -->
+  <section id="done" class="hidden">
+    <div class="card done">
+      <div class="confetti">🎉✨🎊</div>
+      <div class="star">⭐</div>
+      <h2 id="doneTitle">เก่งมาก!</h2>
+      <p class="sub" id="doneMsg">หลานฝึกครบแล้ว ได้ดาวเพิ่ม!</p>
+      <button class="btn btn-green btn-big btn-lg" onclick="goHome()">กลับหน้าแรก</button>
+    </div>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section id="guide" class="hidden">
+    <div class="topbar"><button class="back" onclick="goHome()">←</button><div class="logo" style="font-size:18px">👵 คู่มือสำหรับยาย</div></div>
+    <div class="card guide">
+      <h2>วิธีใช้ง่าย ๆ ใน 1 นาที</h2>
+      <p><b>สรุป:</b> เปิดแอปนี้ให้หลานทุกวัน กดปุ่ม <b>“แบบฝึกของวันนี้”</b> แล้วทำตามไปทีละขั้น เนื้อหาจะเปลี่ยนไม่ซ้ำกันในแต่ละวันจนถึงวันสอบ</p>
+      <h3>1) ฟังเสียงอ่านต้นแบบ 🔊</h3>
+      <p>กดปุ่มฟ้า เครื่องจะอ่านคำ/ประโยคให้ฟัง ให้หลานฟังก่อน 1 ครั้ง</p>
+      <h3>2) ให้หลานอ่านออกเสียงตาม 🗣️</h3>
+      <p>กดปุ่มชมพู <b>“🎤 หนูอ่านเอง”</b> แล้วให้หลานอ่านดัง ๆ เครื่องจะลองฟังแล้วบอกว่าตรงไหม (ได้ยินว่าอะไร)</p>
+      <h3>3) ยายช่วยตัดสิน ✓</h3>
+      <p>บางเครื่องอาจฟังเสียงเด็กไม่ชัด <b>ยายฟังเองแล้วกด “✓ อ่านถูก” หรือ “↻ ลองใหม่”</b> ได้เลย ใช้หูของยายเป็นหลักได้</p>
+      <h3>4) อ่านรู้เรื่อง 🧩❓</h3>
+      <p>ส่วน “จับคู่คำกับภาพ” และ “อ่านแล้วตอบคำถาม” ฝึกให้หลาน<b>เข้าใจความหมาย</b>ของคำและตีความคำถามให้ถูก มีเฉลยพร้อมคำอธิบายทุกข้อ</p>
+
+      <h3>ข้อสอบจริงมีอะไรบ้าง</h3>
+      <ul>
+        <li><b>การอ่านออกเสียง</b> (50 คะแนน): อ่านคำ 20 คำ + อ่านข้อความ 1 เรื่อง</li>
+        <li><b>การอ่านรู้เรื่อง</b> (50 คะแนน): จับคู่คำ/ความหมาย + อ่านประโยคแล้วตอบคำถาม</li>
+      </ul>
+      <p class="note">เนื้อหาในแอปนำมาจากแนวข้อสอบ RT ป.1 ของ สทศ. สพฐ. ปี 2559–2568</p>
+
+      <div class="warnbox" id="sttWarn"></div>
+
+      <h3>ตั้งวันสอบ</h3>
+      <p class="note">ถ้าต้องการเปลี่ยนวันสอบ ให้แก้ตัวเลขในไฟล์ <b>index.html</b> บรรทัด <code>EXAM_DATE</code> (รูปแบบ ปี-เดือน-วัน ค.ศ.) แล้วอัปโหลดใหม่</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- bottom nav -->
+<div class="nav">
+  <button id="nav-home" class="active" onclick="goHome()"><span class="ni">🏠</span>หน้าแรก</button>
+  <button onclick="openWord()"><span class="ni">🗣️</span>อ่านคำ</button>
+  <button onclick="openMatch()"><span class="ni">🧩</span>จับคู่</button>
+  <button onclick="openMC()"><span class="ni">❓</span>ตอบคำถาม</button>
+  <button onclick="show('guide')"><span class="ni">👵</span>คู่มือ</button>
+</div>
+
+<script>
+/* =========================================================
+   ตั้งค่าวันสอบ  (ค.ศ. = พ.ศ. - 543)   17 ก.พ. 2569 = 2026-02-17
+   ========================================================= */
+const EXAM_DATE = "2026-02-17";   // <-- แก้วันสอบที่บรรทัดนี้
+
+/* =========================================================
+   คลังคำอ่านออกเสียง  (จากข้อสอบจริง 2566 + 2568)
+   w=คำ, r=อ่านว่า, c=ชนิดของคำ, e=ภาพ(อิโมจิ)
+   ========================================================= */
+const WORDS = [
+ {w:"อาสา",r:"อา-สา",c:"สระเดี่ยวเสียงยาว",e:"🙋"},
+ {w:"ทะเล",r:"ทะ-เล",c:"สระเดี่ยวเสียงสั้น",e:"🌊"},
+ {w:"สับปะรด",r:"สับ-ปะ-รด",c:"สะกดตรงมาตรา",e:"🍍"},
+ {w:"ผักบุ้ง",r:"ผัก-บุ้ง",c:"สะกดตรงมาตรา",e:"🥬"},
+ {w:"ตั้งแต่",r:"ตั้ง-แต่",c:"มีรูปวรรณยุกต์",e:""},
+ {w:"ผู้ร้าย",r:"ผู้-ร้าย",c:"มีรูปวรรณยุกต์",e:"🦹"},
+ {w:"สีชมพู",r:"สี-ชม-พู",c:"ไม่มีรูปวรรณยุกต์",e:"💗"},
+ {w:"แบบแผน",r:"แบบ-แผน",c:"ไม่มีรูปวรรณยุกต์",e:""},
+ {w:"บันทึก",r:"บัน-ทึก",c:"สระเปลี่ยนรูป",e:"📝"},
+ {w:"เด็กเล็ก",r:"เด็ก-เล็ก",c:"สระเปลี่ยนรูป",e:"🧒"},
+ {w:"รถแข่ง",r:"รด-แข่ง",c:"สระลดรูป",e:"🏎️"},
+ {w:"พวกเรา",r:"พวก-เรา",c:"สระลดรูป",e:"👫"},
+ {w:"คนเดียว",r:"คน-เดียว",c:"สระประสม",e:"🧍"},
+ {w:"เลี้ยงช้าง",r:"เลี้ยง-ช้าง",c:"สระประสม",e:"🐘"},
+ {w:"ผลบุญ",r:"ผน-บุน",c:"สะกดไม่ตรงมาตรา",e:"🙏"},
+ {w:"โอวาท",r:"โอ-วาด",c:"สะกดไม่ตรงมาตรา",e:""},
+ {w:"ครอบครัว",r:"ครอบ-ครัว",c:"คำควบกล้ำ",e:"👨‍👩‍👧"},
+ {w:"ทรงกลม",r:"ซง-กลม",c:"คำควบกล้ำ",e:"⚪"},
+ {w:"ยิ่งใหญ่",r:"ยิ่ง-ไหฺย่",c:"อักษรนำ",e:""},
+ {w:"สนามบิน",r:"สะ-หฺนาม-บิน",c:"อักษรนำ",e:"✈️"},
+ {w:"ปูนา",r:"ปู-นา",c:"สระเดี่ยวเสียงยาว",e:"🦀"},
+ {w:"อะไร",r:"อะ-ไร",c:"สระเดี่ยวเสียงสั้น",e:"❔"},
+ {w:"นางฟ้า",r:"นาง-ฟ้า",c:"มีรูปวรรณยุกต์",e:"🧚"},
+ {w:"ขายของ",r:"ขาย-ของ",c:"สะกดตรงมาตรา",e:"🛒"},
+ {w:"ข้าวต้ม",r:"ข้าว-ต้ม",c:"มีรูปวรรณยุกต์",e:"🍚"},
+ {w:"พี่สาว",r:"พี่-สาว",c:"มีรูปวรรณยุกต์",e:"👩"},
+ {w:"ทุเรียน",r:"ทุ-เรียน",c:"สระประสม",e:"🌰"},
+ {w:"คะแนน",r:"คะ-แนน",c:"สระเดี่ยวเสียงสั้น",e:"💯"},
+ {w:"น่ารัก",r:"น่า-รัก",c:"มีรูปวรรณยุกต์",e:"🥰"},
+ {w:"ลูกเป็ด",r:"ลูก-เป็ด",c:"สระเปลี่ยนรูป",e:"🦆"},
+ {w:"ส่วนรวม",r:"ส่วน-รวม",c:"สระลดรูป",e:"👥"},
+ {w:"ค้นหา",r:"ค้น-หา",c:"มีรูปวรรณยุกต์",e:"🔍"},
+ {w:"มะเขือ",r:"มะ-เขือ",c:"สระประสม",e:"🍆"},
+ {w:"ไข่เจียว",r:"ไข่-เจียว",c:"สระประสม",e:"🍳"},
+ {w:"อาหาร",r:"อา-หาน",c:"อักษรนำ",e:"🍽️"},
+ {w:"คุณตา",r:"คุน-ตา",c:"สะกดไม่ตรงมาตรา",e:"👴"},
+ {w:"ดนตรี",r:"ดน-ตฺรี",c:"คำควบกล้ำ",e:"🎵"},
+ {w:"กวางป่า",r:"กฺวาง-ป่า",c:"คำควบกล้ำ",e:"🦌"},
+ {w:"ขนม",r:"ขะ-หฺนม",c:"อักษรนำ",e:"🍬"},
+ {w:"ผู้หญิง",r:"ผู้-หฺยิง",c:"อักษรนำ",e:"👧"},
+ {w:"กีฬา",r:"กี-ฬา",c:"สระเดี่ยวเสียงยาว",e:"⚽"},
+ {w:"ปะทะ",r:"ปะ-ทะ",c:"สระเดี่ยวเสียงสั้น",e:""},
+ {w:"นิทาน",r:"นิ-ทาน",c:"สะกดตรงมาตรา",e:"📖"},
+ {w:"ของเล่น",r:"ของ-เล่น",c:"มีรูปวรรณยุกต์",e:"🧸"},
+ {w:"ห้ามผ่าน",r:"ห้าม-ผ่าน",c:"มีรูปวรรณยุกต์",e:"🚫"},
+ {w:"เก้าอี้",r:"เก้า-อี้",c:"มีรูปวรรณยุกต์",e:"🪑"},
+ {w:"แนะนำ",r:"แนะ-นำ",c:"สระเดี่ยวเสียงสั้น",e:"💁"},
+ {w:"ผูกเชือก",r:"ผูก-เชือก",c:"สระประสม",e:"🪢"},
+ {w:"ทางเดิน",r:"ทาง-เดิน",c:"สระเปลี่ยนรูป",e:"🚶"},
+ {w:"แข็งแรง",r:"แข็ง-แรง",c:"สระเปลี่ยนรูป",e:"💪"},
+ {w:"ชมพู",r:"ชม-พู",c:"ไม่มีรูปวรรณยุกต์",e:"💗"},
+ {w:"ต้นสน",r:"ต้น-สน",c:"สระลดรูป",e:"🌲"},
+ {w:"เสียใจ",r:"เสีย-ใจ",c:"สระประสม",e:"😢"},
+ {w:"ช่วยเหลือ",r:"ช่วย-เหฺลือ",c:"อักษรนำ",e:"🤝"},
+ {w:"ทหาร",r:"ทะ-หาน",c:"อักษรนำ",e:"🪖"},
+ {w:"รถไฟ",r:"รด-ไฟ",c:"สระลดรูป",e:"🚂"},
+ {w:"กลางวัน",r:"กฺลาง-วัน",c:"คำควบกล้ำ",e:"☀️"},
+ {w:"เพลงไทย",r:"เพฺลง-ไท",c:"คำควบกล้ำ",e:"🎶"},
+ {w:"ขยับ",r:"ขะ-หฺยับ",c:"อักษรนำ",e:""},
+ {w:"หมู่บ้าน",r:"หฺมู่-บ้าน",c:"อักษรนำ",e:"🏘️"},
+ {w:"ดารา",r:"ดา-รา",c:"สระเดี่ยวเสียงยาว",e:"⭐"},
+ {w:"นะคะ",r:"นะ-คะ",c:"สระเดี่ยวเสียงสั้น",e:""},
+ {w:"ระบาย",r:"ระ-บาย",c:"สะกดตรงมาตรา",e:"🎨"},
+ {w:"โรงเรียน",r:"โรง-เรียน",c:"สระประสม",e:"🏫"},
+ {w:"โต๊ะไม้",r:"โต๊ะ-ไม้",c:"มีรูปวรรณยุกต์",e:""},
+ {w:"ตุ๊กตา",r:"ตุ๊ก-กะ-ตา",c:"มีรูปวรรณยุกต์",e:"🪆"},
+ {w:"ลูกแมว",r:"ลูก-แมว",c:"สระลดรูป",e:"🐱"},
+ {w:"หนังสือ",r:"หฺนัง-สือ",c:"อักษรนำ",e:"📚"},
+ {w:"เก็บเงิน",r:"เก็บ-เงิน",c:"สระเปลี่ยนรูป",e:"💰"},
+ {w:"รู้จัก",r:"รู้-จัก",c:"มีรูปวรรณยุกต์",e:""},
+ {w:"วงรี",r:"วง-รี",c:"สระลดรูป",e:"⬭"},
+ {w:"สะกด",r:"สะ-กด",c:"สระเดี่ยวเสียงสั้น",e:"🔤"},
+ {w:"เปียกฝน",r:"เปียก-ฝน",c:"สระประสม",e:"🌧️"},
+ {w:"เมื่อคืน",r:"เมื่อ-คืน",c:"สระประสม",e:"🌙"},
+ {w:"ทำบุญ",r:"ทำ-บุน",c:"สะกดไม่ตรงมาตรา",e:"🙏"},
+ {w:"วาดรูป",r:"วาด-รูป",c:"สะกดตรงมาตรา",e:"🖼️"},
+ {w:"กวาดบ้าน",r:"กฺวาด-บ้าน",c:"คำควบกล้ำ",e:"🧹"},
+ {w:"จริงใจ",r:"จิง-ใจ",c:"คำควบกล้ำ",e:"💖"},
+ {w:"สมุด",r:"สะ-หฺมุด",c:"อักษรนำ",e:"📓"},
+ {w:"หนูน้อย",r:"หฺนู-น้อย",c:"อักษรนำ",e:"🐭"}
+];
+
+/* =========================================================
+   บทอ่าน (อ่านข้อความ) — แยกเป็นประโยค
+   ========================================================= */
+const PASSAGES = [
+ {title:"เจ้าดำแสนรู้", s:[
+  "กิ่งแก้วมีสัตว์เลี้ยงแสนรู้อยู่หนึ่งตัว",
+  "ชื่อเจ้าดำ เป็นหมาตัวเล็กซุกซนมาก",
+  "มีขนยาวสีดำ นุ่มฟู น่ารักน่ากอด",
+  "ทุกเช้าวันหยุด เขากับพี่ให้อาหาร",
+  "แล้วจะพาไปวิ่งเล่นรอบสวนหลังบ้าน",
+  "ทันใดนั้นเสียงเห่าดังมาแต่ไกล",
+  "ทำให้ตกใจ รีบตามไปดูทันที",
+  "พบลูกนกตกอยู่ใต้ต้นไม้ จึงเรียกคุณพ่อ",
+  "เพื่อช่วยให้มันรอดปลอดภัยจากสัตว์ร้าย",
+  "ทุกคนรู้สึกดีใจที่ได้ร่วมกันทำความดี"
+ ]},
+ {title:"แข่งกีฬาสีมีน้ำใจ", s:[
+  "โรงเรียนแสนสุขได้จัดงานแข่งขันกีฬาสีประจำปี",
+  "ซึ่งแบ่งเป็นสามสี ได้แก่ สีแดง สีเขียว และสีฟ้า",
+  "มีกระโดดไกล ฟุตบอล และวิ่ง",
+  "หนูนา หนูนิด หนูดี แข่งวิ่งด้วยกันอย่างสนุกสนาน",
+  "แต่ระหว่างทางเกิดสะดุดล้มหนึ่งคน",
+  "เมื่อเพื่อนทั้งสองเห็น จึงรีบไปช่วยประคอง",
+  "แล้วพากันเดินเข้าเส้นชัย",
+  "คุณครูพูดชื่นชมนักเรียนในความมีน้ำใจ",
+  "รู้จักช่วยเหลือผู้อื่น โดยไม่คิดถึงผลแพ้ชนะ",
+  "เด็ก ๆ ทุกคนต่างมีความสุข"
+ ]},
+ {title:"เที่ยวสวนสนุก", s:[
+  "ในวันหยุด ครอบครัวของฉันชอบไปเที่ยวสวนสนุก",
+  "ทุกคนรู้สึกตื่นเต้น ช่วยกันเตรียมของใช้ส่วนตัว",
+  "เราขึ้นรถยนต์พร้อมออกเดินทางแต่เช้า",
+  "เมื่อถึงที่หมาย พวกเราเลือกขึ้นชิงช้าสวรรค์เพื่อมองด้านล่าง",
+  "ซึ่งจะเห็นสิ่งต่าง ๆ มากมาย เป็นที่ตื่นตาตื่นใจ",
+  "เมื่อลงมา พ่ออาสาถ่ายรูปให้เรา",
+  "ตอนที่ฉันและน้องเล่นเครื่องเล่นอื่น ๆ",
+  "จากนั้นจึงเดินไปกินขนมหวานที่ร้านด้วยกัน",
+  "ก่อนกลับบ้านได้ชวนกันกินก๋วยเตี๋ยวร้านดัง",
+  "วันนี้เป็นวันแห่งความสุขที่จะต้องจดจำไปอีกนาน"
+ ]},
+ {title:"เที่ยวน้ำตก", s:[
+  "วันหยุดนี้หนูนาไปเที่ยวน้ำตกกับครอบครัว",
+  "น้องชายของเธอรู้สึกตื่นเต้นมากที่สุด",
+  "รีบลุกขึ้นอาบน้ำแล้วแต่งตัวด้วยความรวดเร็ว",
+  "คุณแม่เตรียมของกิน ส่วนคุณพ่อช่วยจัดของใช้",
+  "เช่น จาน กระติกน้ำ แก้วน้ำ ใส่ไว้ท้ายกระบะรถยนต์",
+  "ระหว่างทางพวกเขาร้องเพลงกันอย่างมีความสุข",
+  "เมื่อถึงที่หมาย ทุกคนลงเล่นน้ำด้วยกันอย่างสนุกสนาน",
+  "จนเวลาล่วงเลยไปนาน ทำให้เหนื่อยและหิว",
+  "จึงชวนกันนั่งรับประทานอาหารที่แสนอร่อย",
+  "เป็นวันหยุดที่อบอุ่นของทั้งครอบครัว"
+ ]}
+];
+
+/* =========================================================
+   จับคู่คำกับภาพ (อ่านรู้เรื่อง-คำ)  w=คำ, a=ภาพที่ถูก
+   ========================================================= */
+const MATCH = [
+ {w:"แตงโม",a:"🍉"},{w:"ทะเล",a:"🌊"},{w:"นาฬิกา",a:"⏰"},{w:"ลูกโป่ง",a:"🎈"},
+ {w:"เครื่องบิน",a:"✈️"},{w:"ลูกแกะ",a:"🐑"},{w:"องุ่น",a:"🍇"},{w:"ไม้กวาด",a:"🧹"},
+ {w:"ลูกเสือ",a:"🐯"},{w:"ไอศกรีม",a:"🍦"},{w:"สิงโต",a:"🦁"},{w:"ดินสอ",a:"✏️"},
+ {w:"รถไฟ",a:"🚂"},{w:"ไข่ดาว",a:"🍳"},{w:"กะหล่ำปลี",a:"🥬"},{w:"ลูกชิ้น",a:"🍡"},
+ {w:"พยาบาล",a:"👩‍⚕️"},{w:"นอนหลับ",a:"😴"},{w:"กระโดดเชือก",a:"🤸"},{w:"ต้นไม้",a:"🌳"},
+ {w:"กุญแจ",a:"🔑"},{w:"ร่ม",a:"☂️"},{w:"แปรงสีฟัน",a:"🪥"},{w:"ผีเสื้อ",a:"🦋"},
+ {w:"กล้วย",a:"🍌"},{w:"รองเท้า",a:"👟"},{w:"ดวงอาทิตย์",a:"☀️"},{w:"บ้าน",a:"🏠"}
+];
+
+/* =========================================================
+   อ่านรู้เรื่อง-ประโยค (เลือกตอบ)  จากข้อสอบจริง 2559–2566
+   story=ข้อความ, q=คำถาม, opt=ตัวเลือก, ans=index ที่ถูก, ex=คำอธิบาย
+   ========================================================= */
+const MC = [
+ {story:"ตาบัวทาสีฟ้าที่รั้ว ที่ครัวทาสีน้ำตาล ตัวบ้านทาสีเขียวอ่อน",
+  q:"รั้วบ้านตาบัวมีสีอะไร", opt:["สีฟ้า","สีน้ำตาล","สีเขียวอ่อน"], ans:0,
+  ex:"ประโยคบอกว่า “ทาสีฟ้าที่รั้ว” รั้วจึงเป็นสีฟ้า"},
+ {story:"นกเขาบินไล่แมลงที่เกาะอยู่ที่ข้าวเปลือก แล้วเลือกหนอนตัวโตเป็นอาหาร",
+  q:"นกเขากินอะไร", opt:["แมลง","หนอน","ข้าวเปลือก"], ans:1,
+  ex:"นกเขา “เลือกหนอนตัวโตเป็นอาหาร” สิ่งที่กินคือหนอน"},
+ {story:"มะม่วงพวงโต ส้มโอสีเขียว มะปรางรสเปรี้ยว สีเหลืองนวลนวล",
+  q:"ผลไม้อะไรที่ไม่ได้บอกสี", opt:["ส้มโอ","มะม่วง","มะปราง"], ans:1,
+  ex:"ส้มโอ=เขียว, มะปราง=เหลืองนวล ส่วนมะม่วงบอกแค่ “พวงโต” ไม่ได้บอกสี"},
+ {story:"ทุเรียนผลงาม เปลือกหนามีหนาม เนื้อเหลืองน่ากินกลิ่นแรง",
+  q:"ข้อใดไม่ได้กล่าวถึง", opt:["กลิ่น","รูปร่าง","รสชาติ"], ans:2,
+  ex:"บอกรูปร่าง (ผลงาม/หนาม) และกลิ่น (กลิ่นแรง) แต่ไม่ได้บอกรสชาติ"},
+ {story:"แม่ยกกล่องไข่ใส่ตะกร้าพร้อมปลาตัวใหญ่ ส่วนลำไยไว้ในถุงผ้า",
+  q:"ปลาอยู่ในอะไร", opt:["ตะกร้า","กล่อง","ถุงผ้า"], ans:0,
+  ex:"แม่ใส่ไข่และปลาไว้ใน “ตะกร้า” ส่วนลำไยอยู่ถุงผ้า"},
+ {story:"หนูจิ๋วพูดจาไพเราะ เมื่อพบผู้ใหญ่รู้จักทักทาย ไปลามาไหว้",
+  q:"หนูจิ๋วเป็นคนอย่างไร", opt:["มารยาทดี","จิตใจดี","วินัยดี"], ans:0,
+  ex:"พูดเพราะ ทักทาย ไหว้ผู้ใหญ่ คือคนที่ “มารยาทดี”"},
+ {story:"เต้กับโต้งฝึกเล่นฟุตบอลทุกวัน เพราะใฝ่ฝันอยากเป็นนักฟุตบอลที่เก่งเหมือนต๋อม",
+  q:"ใครเป็นนักฟุตบอล", opt:["เต้","โต้ง","ต๋อม"], ans:2,
+  ex:"เต้กับโต้งยัง “ฝึก” อยู่ คนที่เป็นนักฟุตบอลแล้วคือ ต๋อม"},
+ {story:"ชาลีมีแม่เป็นครู แต่เขาชอบเล่นจับผู้ร้าย ส่วนน้องชายชอบเล่นขายของ",
+  q:"โตขึ้นชาลีน่าจะเป็นอะไร", opt:["พ่อค้า","ตำรวจ","ครู"], ans:1,
+  ex:"ชาลีชอบเล่น “จับผู้ร้าย” จึงน่าจะเป็นตำรวจ"},
+ {story:"น้องกิ่งน่ารัก ทักทายยิ้มไหว้ แถมมีน้ำใจ ให้คนรอบข้าง",
+  q:"บทร้อยกรองนี้บอกเรื่องใด", opt:["รูปร่าง","ท่าทาง","นิสัย"], ans:2,
+  ex:"ยิ้มไหว้ มีน้ำใจ เป็นเรื่อง “นิสัย” ที่ดีของน้องกิ่ง"},
+ {story:"เวลาตอนสาย วัวควายเล็มหญ้า มองเห็นหมูปลา ฝูงกาโบยบิน",
+  q:"สัตว์ชนิดใดกำลังกินอาหาร", opt:["ควาย","ปลา","กา"], ans:0,
+  ex:"“เล็มหญ้า” แปลว่ากำลังกิน สัตว์ที่กินคือวัวควาย"},
+ {story:"หยิบจับสิ่งของ ต้องวางเป็นที่ หาง่ายดูดี เรียบร้อยงามตา",
+  q:"บทร้อยกรองนี้กล่าวถึงเรื่องใด", opt:["ความเป็นระเบียบ","ความรับผิดชอบ","ความสวยงาม"], ans:0,
+  ex:"วางของเป็นที่ หาง่าย เรียบร้อย คือ “ความเป็นระเบียบ”"},
+ {story:"จอมวิ่งเร็วกว่าเจมแต่ช้ากว่าโจ",
+  q:"ใครวิ่งเร็วที่สุด", opt:["จอม","เจม","โจ"], ans:2,
+  ex:"โจเร็วกว่าจอม และจอมเร็วกว่าเจม ดังนั้นโจเร็วที่สุด"},
+ {story:"แก้ว ลำดวน เป็นดอกไม้ที่มีกลิ่นหอม ส่วนพวงแสด ทานตะวัน มีสีสันสวยงาม",
+  q:"ดอกไม้ในข้อใดมีกลิ่นหอมเหมือนกัน", opt:["ลำดวน พวงแสด","แก้ว ทานตะวัน","ลำดวน แก้ว"], ans:2,
+  ex:"ดอกไม้ที่มีกลิ่นหอมคือ แก้ว และ ลำดวน"},
+ {story:"ปุ๊ชวนปอไปเยี่ยมแป้งที่บ้านป้อม",
+  q:"ใครอยู่บ้านป้อม", opt:["ปุ๊","ปอ","แป้ง"], ans:2,
+  ex:"ไป “เยี่ยมแป้งที่บ้านป้อม” แสดงว่าแป้งอยู่ที่บ้านป้อม"},
+ {story:"ลูกเป็ดเดินไป ลูกไก่เดินมา ลูกแมวเดินหน้า ลูกหมาเดินตาม",
+  q:"สัตว์ใดเดินไปด้วยกัน", opt:["ลูกเป็ด ลูกไก่","ลูกไก่ ลูกแมว","ลูกแมว ลูกหมา"], ans:2,
+  ex:"ลูกแมว “เดินหน้า” และลูกหมา “เดินตาม” จึงไปด้วยกัน"},
+ {story:"สมุดของฉันหายไป น้องช่วยหาจนเจอใต้โต๊ะ ฉันจึงกล่าวขอบคุณน้อง",
+  q:"ฉันรู้สึกอย่างไรต่อน้อง", opt:["ขอบคุณ","เสียใจ","โกรธ"], ans:0,
+  ex:"เมื่อน้องช่วยหาสมุดเจอ ฉันจึง “ขอบคุณ” น้อง"}
+];
+
+/* ========================= STATE ========================= */
+const DAYS_IN_CYCLE = 24;
+const store = {
+  get(k,d){ try{return JSON.parse(localStorage.getItem('rtp1_'+k)) ?? d;}catch(e){return d;} },
+  set(k,v){ try{localStorage.setItem('rtp1_'+k, JSON.stringify(v));}catch(e){} }
+};
+let stars = store.get('stars',0);
+let doneDays = store.get('doneDays',[]);
+
+/* ====== วันที่/นับถอยหลัง ====== */
+function examDate(){
+  let d = new Date(EXAM_DATE+"T08:00:00");
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(isNaN(d)) d = new Date();
+  // ถ้าวันสอบที่ตั้งไว้ผ่านไปแล้ว ให้เลื่อนไป 17 ก.พ. ปีถัดไปโดยอัตโนมัติ
+  while(d < today){ d.setFullYear(d.getFullYear()+1); }
+  return d;
+}
+function thMonth(m){return ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][m];}
+function updateCountdown(){
+  const d=examDate(); const today=new Date(); today.setHours(0,0,0,0);
+  const diff=Math.round((d-today)/86400000);
+  document.getElementById('daysLeft').textContent = diff;
+  document.getElementById('examDateLbl').textContent =
+    "วันสอบ "+d.getDate()+" "+thMonth(d.getMonth())+" "+(d.getFullYear()+543);
+}
+/* วันที่ของแบบฝึก = จำนวนวันจนถึงวันนี้ หมุนเวียนไม่ซ้ำภายในรอบ */
+function todayIndex(){
+  const start = new Date(2025,0,1);
+  const now = new Date(); now.setHours(0,0,0,0);
+  const n = Math.floor((now-start)/86400000);
+  return ((n % DAYS_IN_CYCLE)+DAYS_IN_CYCLE)%DAYS_IN_CYCLE; // 0..23
+}
+function pick(arr,start,count){
+  const out=[]; for(let i=0;i<count;i++){ out.push(arr[(start+i)%arr.length]); } return out;
+}
+
+/* ====== เสียงอ่าน (Text-to-Speech) ====== */
+let thaiVoice=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices();
+  thaiVoice = vs.find(v=>v.lang && v.lang.toLowerCase().startsWith('th')) || null;
+}
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text,cb){
+  if(!('speechSynthesis' in window)){ alert('อุปกรณ์นี้ยังอ่านออกเสียงไม่ได้'); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='th-TH'; if(thaiVoice) u.voice=thaiVoice; u.rate=0.82; u.pitch=1.05;
+  if(cb) u.onend=cb;
+  speechSynthesis.speak(u);
+}
+
+/* ====== ฟังเสียงเด็ก (Speech Recognition) ====== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog=null, recTarget=null, recView=null;
+function normTH(s){ return (s||'').replace(/[\sะ-ฺ็-๎.,!?ๆ]/g,'').replace(/๏|๚|๛/g,''); }
+function compare(target,heard){
+  const a=normTH(target), b=normTH(heard);
+  if(!b) return {ok:false,msg:"ไม่ได้ยินเสียง ลองพูดดัง ๆ อีกครั้ง"};
+  if(a===b) return {ok:true,msg:"ตรงเป๊ะ! เก่งมาก ⭐"};
+  if(b.includes(a)||a.includes(b)) return {ok:true,msg:"ใกล้เคียงมาก ดีมาก!"};
+  return {ok:false,msg:"ยังไม่ตรง ลองอีกครั้งนะ"};
+}
+function startRecog(target,heardEl,verdictEl,btn){
+  if(!SR){ heardEl.innerHTML='<span class="tag">อุปกรณ์นี้ยังฟังเสียงอัตโนมัติไม่ได้ — ให้ยายฟังแล้วกดปุ่ม ✓ ได้เลย</span>'; return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  recog = new SR(); recog.lang='th-TH'; recog.interimResults=false; recog.maxAlternatives=3;
+  heardEl.innerHTML='<span class="tag">🎧 กำลังฟัง… พูดเลย!</span>'; verdictEl.textContent='';
+  if(btn){ btn.classList.add('mic-on'); btn.textContent='● กำลังฟัง…'; }
+  recog.onresult=(e)=>{
+    let best=''; for(let i=0;i<e.results[0].length;i++){ best=e.results[0][i].transcript; const c=compare(target,best); if(c.ok) break; }
+    const heard=e.results[0][0].transcript;
+    heardEl.innerHTML='<span class="tag">ได้ยินว่า:</span> <b>'+heard+'</b>';
+    const c=compare(target,best||heard);
+    verdictEl.textContent=(c.ok?'✓ ':'↻ ')+c.msg;
+    verdictEl.className='verdict '+(c.ok?'ok':'bad');
+  };
+  recog.onerror=(e)=>{ heardEl.innerHTML='<span class="tag">ฟังไม่สำเร็จ ('+e.error+') — ให้ยายฟังแล้วกด ✓ ได้เลย</span>'; };
+  recog.onend=()=>{ if(btn){ btn.classList.remove('mic-on'); btn.textContent='🎤 พูดอีกครั้ง'; } };
+  try{ recog.start(); }catch(e){}
+}
+
+/* ========================= NAV ========================= */
+const SECTIONS=['home','word','passage','match','mc','done','guide'];
+function show(id){ SECTIONS.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id)); window.scrollTo(0,0);
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(id==='home') document.getElementById('nav-home').classList.add('active');
+}
+function goHome(){ try{speechSynthesis.cancel();}catch(e){} show('home'); refreshHome(); }
+
+/* ========================= HOME ========================= */
+function refreshHome(){
+  document.getElementById('starCount').textContent=stars;
+  document.getElementById('todayNo').textContent=todayIndex()+1;
+  updateCountdown();
+  const dd=doneDays.length;
+  document.getElementById('daysDone').textContent=dd;
+  document.getElementById('homeBar').style.width=Math.min(100,dd/DAYS_IN_CYCLE*100)+'%';
+  document.getElementById('streakNote').textContent = dd>0 ? ('สะสมดาวได้ '+stars+' ดวงแล้ว เยี่ยมไปเลย!') : 'เริ่มฝึกวันแรกกันเลย 💪';
+  const warn=document.getElementById('sttWarn');
+  if(!SR){ warn.textContent='หมายเหตุ: อุปกรณ์/เบราว์เซอร์นี้อาจฟังเสียงเด็กอัตโนมัติไม่ได้ แนะนำให้ใช้ Google Chrome บนมือถือ Android หรือคอมพิวเตอร์ ส่วนบน iPhone/iPad ให้ยายฟังแล้วกดปุ่ม ✓ อ่านถูก ได้เลย'; }
+  else { warn.textContent='อุปกรณ์นี้ฟังเสียงเด็กได้ 🎤 เมื่อกดไมค์ ครั้งแรกให้กด “อนุญาต” ใช้ไมโครโฟน'; }
+}
+function addStar(n){ stars+=n; store.set('stars',stars); }
+function markDayDone(){ const d=todayIndex(); if(!doneDays.includes(d)){ doneDays.push(d); store.set('doneDays',doneDays);} }
+
+/* ========================= TODAY (รวมทุกกิจกรรม) ========================= */
+let todayMode=false, todayStep=0;
+function startToday(){ todayMode=true; todayStep=0; openWord(true); }
+function nextTodayStep(){
+  todayStep++;
+  if(todayStep===1){ openPassage(true); }
+  else if(todayStep===2){ openMatch(true); }
+  else if(todayStep===3){ openMC(true); }
+  else { todayMode=false; markDayDone(); addStar(1); showDone('ครบแล้ววันนี้!','หลานฝึกครบทุกด่านแล้ว 🎉 ได้ดาวประจำวัน +1'); }
+}
+
+/* ========================= WORD ========================= */
+let wList=[], wi=0, wRevealed=true;
+function openWord(fromToday){
+  const d=todayIndex();
+  wList = fromToday ? pick(WORDS,d*10,10) : pick(WORDS,d*10+Math.floor(Math.random()*WORDS.length),10);
+  wi=0; show('word'); renderWord();
+}
+function renderWord(){
+  const it=wList[wi];
+  document.getElementById('wTot').textContent=wList.length;
+  document.getElementById('wIdx').textContent=wi+1;
+  document.getElementById('wBar').style.width=((wi)/wList.length*100)+'%';
+  document.getElementById('wEmoji').textContent=it.e||'🔤';
+  document.getElementById('wWord').textContent=it.w;
+  document.getElementById('wRead').textContent='อ่านว่า  '+it.r;
+  document.getElementById('wCat').textContent=it.c;
+  document.getElementById('wHeard').innerHTML=''; document.getElementById('wVerdict').textContent='';
+  const mb=document.getElementById('wMicBtn'); mb.classList.remove('mic-on'); mb.textContent='🎤 หนูอ่านเอง';
+  setRead(wRevealed);
+}
+function setRead(on){ document.getElementById('wRead').style.visibility=on?'visible':'hidden'; }
+function toggleRead(){ wRevealed=!wRevealed; setRead(wRevealed); }
+function speakWord(){ speak(wList[wi].w); }
+function recordWord(){ startRecog(wList[wi].w, document.getElementById('wHeard'), document.getElementById('wVerdict'), document.getElementById('wMicBtn')); }
+function markWord(ok){ const v=document.getElementById('wVerdict'); v.textContent= ok?'✓ อ่านถูก เก่งมาก!':'↻ ไม่เป็นไร ลองอีกครั้งนะ'; v.className='verdict '+(ok?'ok':'bad'); if(ok) speak(wList[wi].w); }
+function nextWord(){
+  if(wi<wList.length-1){ wi++; renderWord(); }
+  else {
+    document.getElementById('wBar').style.width='100%';
+    if(todayMode){ nextTodayStep(); }
+    else { addStar(1); showDone('อ่านคำครบแล้ว!','หลานอ่านครบ '+wList.length+' คำ ได้ดาว +1 ⭐'); }
+  }
+}
+
+/* ========================= PASSAGE ========================= */
+let pIdx=0, pSel=0;
+function openPassage(fromToday){
+  pIdx = todayIndex()%PASSAGES.length; pSel=0; show('passage'); renderPassage();
+}
+function renderPassage(){
+  const p=PASSAGES[pIdx];
+  document.getElementById('pTitle').textContent='📜 '+p.title;
+  const body=document.getElementById('pBody'); body.innerHTML='';
+  p.s.forEach((sen,i)=>{
+    const div=document.createElement('div');
+    div.className='sen'+(i===pSel?' active':'');
+    div.innerHTML='<span class="n">'+(i+1)+'</span>'+sen;
+    div.onclick=()=>{ pSel=i; renderPassage(); };
+    body.appendChild(div);
+  });
+  document.getElementById('pHeard').innerHTML=''; document.getElementById('pVerdict').textContent='';
+}
+function speakSentence(){ speak(PASSAGES[pIdx].s[pSel]); }
+function speakAll(){
+  const s=PASSAGES[pIdx].s; let i=0;
+  const go=()=>{ if(i>=s.length){ if(todayMode){ setTimeout(nextTodayStep,400);} return;} pSel=i; renderPassage(); speak(s[i], ()=>{ i++; setTimeout(go,250); }); };
+  go();
+}
+function recordSentence(){ startRecog(PASSAGES[pIdx].s[pSel], document.getElementById('pHeard'), document.getElementById('pVerdict'), document.getElementById('pMicBtn')); }
+
+/* ========================= MATCH ========================= */
+let mList=[], mi=0;
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function openMatch(fromToday){ const d=todayIndex(); mList=pick(MATCH,d*5,5); mi=0; show('match'); renderMatch(); }
+function renderMatch(){
+  const it=mList[mi];
+  document.getElementById('mTot').textContent=mList.length;
+  document.getElementById('mIdx').textContent=mi+1;
+  document.getElementById('mBar').style.width=(mi/mList.length*100)+'%';
+  document.getElementById('mWord').textContent=it.w;
+  document.getElementById('mVerdict').textContent='';
+  document.getElementById('mNext').classList.add('hidden');
+  // สร้างตัวเลือก 4 ภาพ (ถูก 1 + หลอก 3)
+  const others=shuffle(MATCH.filter(x=>x.a!==it.a)).slice(0,3);
+  const opts=shuffle([{a:it.a,ok:true},...others.map(o=>({a:o.a,ok:false}))]);
+  const box=document.getElementById('mChoices'); box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button'); b.className='choice'; b.textContent=o.a;
+    b.onclick=()=>chooseMatch(b,o.ok,it.a);
+    box.appendChild(b);
+  });
+}
+function chooseMatch(btn,ok,correct){
+  const box=document.getElementById('mChoices');
+  [...box.children].forEach(c=>c.onclick=null);
+  if(ok){ btn.classList.add('right'); const v=document.getElementById('mVerdict'); v.textContent='✓ ถูกต้อง!'; v.className='verdict ok';
+    [...box.children].forEach(c=>{ if(c.textContent===correct) c.classList.add('right'); });
+  } else {
+    btn.classList.add('wrong'); const v=document.getElementById('mVerdict'); v.textContent='↻ ยังไม่ใช่ ดูภาพที่ถูกสีเขียวนะ'; v.className='verdict bad';
+    [...box.children].forEach(c=>{ if(c.textContent===correct) c.classList.add('right'); });
+  }
+  document.getElementById('mNext').classList.remove('hidden');
+}
+function nextMatch(){
+  if(mi<mList.length-1){ mi++; renderMatch(); }
+  else { document.getElementById('mBar').style.width='100%'; if(todayMode){ nextTodayStep(); } else { addStar(1); showDone('จับคู่ครบแล้ว!','เก่งมาก เข้าใจความหมายของคำ ได้ดาว +1 ⭐'); } }
+}
+
+/* ========================= MC ========================= */
+let cList=[], ci=0;
+function openMC(fromToday){ const d=todayIndex(); cList=pick(MC,d*4,4); ci=0; show('mc'); renderMC(); }
+function renderMC(){
+  const it=cList[ci];
+  document.getElementById('cTot').textContent=cList.length;
+  document.getElementById('cIdx').textContent=ci+1;
+  document.getElementById('cBar').style.width=(ci/cList.length*100)+'%';
+  document.getElementById('cStory').textContent=it.story;
+  document.getElementById('cQ').textContent='❓ '+it.q;
+  const box=document.getElementById('cOpts'); box.innerHTML='';
+  it.opt.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="k">'+(i+1)+'</span>'+o;
+    b.onclick=()=>answerMC(b,i,it);
+    box.appendChild(b);
+  });
+  document.getElementById('cExplain').classList.add('hidden');
+  document.getElementById('cNext').classList.add('hidden');
+}
+function answerMC(btn,i,it){
+  const box=document.getElementById('cOpts');
+  [...box.children].forEach((c,idx)=>{ c.onclick=null; if(idx===it.ans) c.classList.add('right'); });
+  if(i!==it.ans) btn.classList.add('wrong');
+  const ex=document.getElementById('cExplain');
+  ex.innerHTML=(i===it.ans?'<b>✓ ถูกต้อง!</b> ':'<b>เฉลย: ข้อ '+(it.ans+1)+'</b> ')+it.ex;
+  ex.classList.remove('hidden');
+  document.getElementById('cNext').classList.remove('hidden');
+}
+function speakStory(){ const it=cList[ci]; speak(it.story+'   '+it.q); }
+function nextMC(){
+  if(ci<cList.length-1){ ci++; renderMC(); }
+  else { document.getElementById('cBar').style.width='100%'; if(todayMode){ nextTodayStep(); } else { addStar(1); showDone('ตอบคำถามครบแล้ว!','หลานอ่านเข้าใจเรื่องเก่งมาก ได้ดาว +1 ⭐'); } }
+}
+
+/* ========================= DONE ========================= */
+function showDone(t,m){ document.getElementById('doneTitle').textContent=t; document.getElementById('doneMsg').textContent=m; try{speak('เก่งมาก');}catch(e){} refreshHome(); show('done'); }
+
+/* ========================= INIT ========================= */
+refreshHome();
+</script>
+</body>
+</html>
